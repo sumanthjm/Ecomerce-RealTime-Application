@@ -1,0 +1,89 @@
+## **Change Spring Boot Project from Java 25 to Java 17 (Windows)**
+
+### **1. Install Java 17 JDK**
+
+- Download and install JDK 17.
+- Example path: `C:\Program Files\Java\jdk-17`
+
+### **2. Set Windows Environment Variables**
+
+**Step 1:** Search → `Environment Variables`
+
+**Step 2:** Open → Environment Variables → System Variables.
+
+**Step 3:** Add/Edit:
+
+- Variable Name: `JAVA_HOME`
+- Variable Value: `C:\Program Files\Java\jdk-17`
+
+**Step 4:** Edit `Path` and add:
+
+```
+%JAVA_HOME%\bin
+```
+
+**Step 5:** Open CMD and verify:
+
+```
+java -version
+javac -version
+```
+
+Both should show Java 17.
+
+### **3. Change JRE in Eclipse / STS**
+
+1. Open Eclipse / STS.
+2. Go to `Window → Preferences`.
+3. Open `Java → Installed JREs`.
+4. Click `Add → Standard VM`.
+5. Select JDK 17 folder.
+6. Click Apply.
+7. Select JDK 17 as default.
+
+### **4. Change Project JRE**
+
+1. Right-click Project → Properties.
+2. Select `Java Build Path → Libraries`.
+3. Remove Java 25 System Library.
+4. Click `Add Library → JRE System Library`.
+5. Select JavaSE-17.
+6. Apply and Close.
+
+### **5. Change pom.xml**
+
+Open `pom.xml` and change Java version:
+
+```
+<properties>
+    <java.version>17</java.version>
+</properties>
+```
+
+If Maven compiler properties are present, change them too:
+
+```
+<maven.compiler.source>17</maven.compiler.source>
+<maven.compiler.target>17</maven.compiler.target>
+```
+
+### **6. Update Maven Project**
+
+1. Right-click Project.
+2. Select `Maven → Update Project`.
+3. Select `Force Update of Snapshots/Releases`.
+4. Click OK.
+5. Clean and Build Project.
+
+### **7. Final Verification**
+
+Open CMD in project folder:
+
+```
+mvn -version
+mvn clean install
+```
+
+Expected result: Java 17
+
+**Important:** If your project uses Java 25-specific features or dependencies requiring Java 25, you must modify those before it can run on Java 17.
