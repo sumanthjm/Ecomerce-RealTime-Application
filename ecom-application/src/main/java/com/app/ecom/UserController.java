@@ -9,24 +9,28 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/users")
 public class UserController {
 
 	private final UserService userService;
 
-	@GetMapping("/api/users")
+	@GetMapping
+//	@RequestMapping(value = "/api/users", method = RequestMethod.GET)
 	public ResponseEntity<List<User>> getAllUsers() {
 
 		return new ResponseEntity<>(userService.fetchAllUsers(), HttpStatus.OK);
 //		return ResponseEntity.ok(userService.fetchAllUsers());
 	}
 
-	@GetMapping("/api/users/{id}")
+	@GetMapping("/{id}")
 	public ResponseEntity<User> getUsers(@PathVariable Long id) {
 //		Optional<User> user = userService.fetchUser(id);
 //		if (user == null) {
@@ -39,13 +43,13 @@ public class UserController {
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@PostMapping("/api/users")
+	@PostMapping
 	public ResponseEntity<String> createUser(@RequestBody User user) {
 		userService.addUser(user);
 		return ResponseEntity.ok("User created successfully");
 	}
 	
-	@PutMapping("/api/users/{id}")
+	@PutMapping("/{id}")
 	public ResponseEntity<String> updateUser(@PathVariable Long id, 
 										@RequestBody User updatedUser) {
 		boolean updated = userService.updateUser(id, updatedUser);
